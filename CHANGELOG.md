@@ -31,3 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
 - Close cross-tenant credential leak: convert HTTP transport from stateful (shared `StreamableHTTPServerTransport` with `sessionIdGenerator: randomUUID()`) to stateless (fresh Server + transport per request, `sessionIdGenerator: undefined`). Replace `process.env.ABNORMAL_API_TOKEN` mutation per request with `AsyncLocalStorage`-based request-scoped credentials via `runWithCredentials()`. Concurrent multi-tenant requests are now fully isolated.
+
+### Changed
+
+- Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
+
